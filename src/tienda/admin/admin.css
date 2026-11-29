@@ -33,27 +33,10 @@ body {
     background-color: color-mix(in srgb, var(--paleta-fondo) 30%, transparent);
 }
 
-/* La tarjeta completa del formulario */
 #contenedor-formulario {
-    background-color: var(--paleta-formulario);    /* beige */
-    border-radius: 12px;
-    overflow: hidden;                               /* la franja verde respeta las esquinas */
-    box-shadow: 0 4px 14px rgba(30, 68, 55, 0.12);  /* sombra suave verdosa */
-    padding: 0 !important;                          /* quita el padding de Bootstrap */
-    max-width: 480px;                               /* que no se estire a lo ancho */
-    margin: 0 auto;                                 /* centrada */
+    background-color: var(--paleta-fondo);
 }
 
-/* La franja verde con el título */
-#contenedor-formulario h2 {
-    background-color: var(--paleta-header-footer);  /* verde oliva, igual que la tabla */
-    color: #FFFFFF;
-    margin: 0 !important;
-    padding: 16px;
-    font-weight: 600;
-}
-
-/* El formulario dentro de la tarjeta */
 #formulario-producto {
     padding: 24px;
 }
@@ -416,6 +399,11 @@ main.container-fluid {
 
 .boton-guardar:hover {
     background-color: var(--paleta-botones);
+    background-color: var(--paleta-formulario, #ffffff);
+    padding: clamp(16px, 5vw, 50px);
+    border-radius: 8px;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 

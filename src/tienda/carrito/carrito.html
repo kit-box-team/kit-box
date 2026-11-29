@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,41 +11,76 @@
     <link rel="stylesheet" href="../../components/footer/footer.css">
     <link rel="icon" type="image/svg+xml" href="../../assets/imagenes/nosotros/Logo.svg">
 </head>
+
 <body>
     <div id="header"></div> <!--se carga con js-->
     <!--Div aletar compra-->
-    <div id="alerta-contenedor"></div>   
-     <!-- data-papel-relleno: papelitos cayendo detrás del carrito (los pone components.js) -->
-     <main data-papel-relleno="20">
-        <h1 class="titulo-carrito">Carrito</h1>
+    <div id="alerta-contenedor"></div>
+    <!-- data-papel-relleno: papelitos cayendo detrás del carrito (los pone components.js) -->
+    <main data-papel-relleno="20">
+        <h1 class="titulo-carrito">CARRITO</h1>
         <div class="carrito-div">
             <!---columna izq productos-->
             <section class="carrito-productos-items">
-             <div id="carrito-vacio" class="carrito-vacio">
-                <p class="carrito-vacio-titulo">Tu carrito está vacío... por ahora</p>
-                <span class="carrito-vacio-texto">Explora nuestro catálogo para ver los kits disponibles</span>
-             </div>
+                <div id="carrito-vacio" class="carrito-vacio">
+                    <p class="carrito-vacio-titulo">Tu carrito está vacío... por ahora</p>
+                    <span class="carrito-vacio-texto">Explora nuestro catálogo para ver los kits disponibles</span>
+                </div>
                 <div id="lista-carrito"></div>
             </section>
 
             <!---columna der resumen-->
             <section class="carrito-productos-resumen">
                 <p class="carrito-resumen-titulo">Resumen de Pedido</p>
-                <ul id="resumen-productos" class="list-group list-group-flush"></ul>                
+                <ul id="resumen-productos" class="list-group list-group-flush"></ul>
                 <p class="carrito-resumen-total">Total: <span id="total-carrito"></span></p>
                 <button type="button" id="boton-realizar-pedido" class="boton-realizar-pedido">Realizar pedido</button>
                 <a href="../catalogo/catalogo.html" class="enlace-seguir-comprando">Seguir comprando</a>
             </section>
         </div>
 
-        <section class="carrito-pedido">
-
-            <div id="pedido-popup"></div>
-
-        </section>
-
     </main>
+
+                <!---MODAL DE CONFIRMACIÓN DE PEDIDO-->
+
+    <section id="carrito-pedido">
+        <div id="pedido-popup" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        ¿Deseas confirmar el pedido?
+                    </div>
+                    <div class="modal-footer">
+                        <button id="pedido-rechazado" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button id="pedido-confirmado" class="btn btn-primary">Sí</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                    <!--- SECCIÓN DE RESUMEN PEDIDO -->
+
+
+    <section id="lista-pedidos" class="text-center">
+        <h2>MIS PEDIDOS</h2>
+
+        <div id="pedidos-contenedor">
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <span class="pedido-numero">Pedido #4</span>
+                    <span class="pedido-estado">PENDIENTE</span>
+                </div>
+                <p class="pedido-fecha">28/11/2026</p>
+                <p class="pedido-direccion">calle prueba</p>
+                <p class="pedido-total">Total: $99.990</p>
+            </div>
+        </div>
+    </section>
+
     <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../js/sesion.js"></script> <!-- sesión del usuario: va antes de components.js -->
     <script src="../../js/components.js"></script>
     <script src="./localStorage.js"></script>
@@ -53,6 +89,7 @@
     <script src="./cant-carrito.js"></script>
     <script src="../carrito/carrito.js"></script>
 
-    
+
 </body>
+
 </html>
