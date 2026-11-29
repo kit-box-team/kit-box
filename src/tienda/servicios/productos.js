@@ -1,9 +1,9 @@
 // para local
-//const API_URL_PRODUCTOS = "http://localhost:8080/api/productos";
+const API_URL_PRODUCTOS = "http://localhost:8080/api/productos";
 // para main
 //const API_URL_PRODUCTOS = "https://kit-box.diana-lizeth-ocampo.workers.dev/api/productos"; // URL del endpoint de productos en el backend
 // para deploy
-const API_URL_PRODUCTOS = "https://kit-box.cristian-rojascapera5.workers.dev/api/productos"; // URL del endpoint de productos en el backend
+// const API_URL_PRODUCTOS = "https://kit-box.cristian-rojascapera5.workers.dev/api/productos"; // URL del endpoint de productos en el backend
 
 /**
  * Obtiene los productos vigentes desde el backend.
@@ -87,11 +87,11 @@ export async function eliminarProductoAPI(id, token){
 
     const response = await fetch (`${API_URL_PRODUCTOS}/${id}`, {
         method: "DELETE",
-        headers: {"Authorization": `Bearer ${token}`}
+        headers: {"Authorization": ` Bearer ${token}`}
         });
 
         if (!response.ok) {
-        throw new Error(`Error HTTP ${response.status}`);
+        throw new Error(`Error HTTP ${respuesta.status}`);
     }
 }
 
