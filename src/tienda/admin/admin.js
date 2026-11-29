@@ -102,6 +102,8 @@ const idActualizar = document.getElementById("buscar-id")
 const botonBuscar = document.getElementById("boton-buscar")
 const { sesionUsuario, token } = obtenerSesionCarrito();
 
+let idProductoEditando = null
+
 botonBuscar.addEventListener("click", async () => {
 
     const id = idActualizar.value
@@ -112,6 +114,7 @@ botonBuscar.addEventListener("click", async () => {
     }
 
     const producto = await response.json()
+    idProductoEditando = id
     document.getElementById("act-nombre").value = producto.nombre
     document.getElementById("act-descripcion").value = producto.descripcion
     document.getElementById("act-precio").value = producto.precio
@@ -121,29 +124,40 @@ botonBuscar.addEventListener("click", async () => {
     document.getElementById("act-destacado").value = producto.destacado
 
     console.log(producto)
+})
 
-    // -------------------------- FUNCION ACTUALIZAR PRODUCTO --------------------------------
+// -------------------------- FUNCION ACTUALIZAR PRODUCTO --------------------------------
 
-    formularioActualizar.addEventListener("submit", async (e) => {
+formularioActualizar.addEventListener("submit", async (e) => {
     e.preventDefault()
 
-    const productoActualizado = {
-
-        nombre: document.getElementById("act-nombre").value = producto.nombre,
-        descripcion: document.getElementById("act-descripcion").value = producto.descripcion,
-        precio: Number(document.getElementById("act-precio").value = producto.precio),
-        imagen: document.getElementById("act-imagen").value = producto.imagen,
-        stock: Number(document.getElementById("act-stock").value = producto.stock),
-        categoria: document.getElementById("act-categoria").value = producto.categoria,
-        destacado: document.getElementById("act-destacado").value = producto.destacado
+    if (idProductoEditando === null) {
+        console.error("Primero busca un producto por id.")
+        return
     }
-    
-    const response = await fetch(`http://localhost:8080/api/productos/${id}`, {
+
+    const productoActualizado = {
+        nombre: document.getElementById("act-nombre").value.trim(),
+        descripcion: document.getElementById("act-descripcion").value.trim(),
+        precio: Number(document.getElementById("act-precio").value),
+        imagen: document.getElementById("act-imagen").value.trim(),
+        stock: Number(document.getElementById("act-stock").value),
+        categoria: document.getElementById("act-categoria").value,
+        destacado: document.getElementById("act-destacado").value === "true"
+    }
+
+    const response = await fetch(`http://localhost:8080/api/productos/${idProductoEditando}`, {
         method: "PUT",
-        headers: {"Content-Type": "aplication/json", "Authorization": `Bearer ${token}`},
-        body: JSON.stringify(productoActualizado) 
+        headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`},
+        body: JSON.stringify(productoActualizado)
     })
-})
+
+    if (!response.ok) {
+        throw new Error("Error al actualizar el producto: " + response.status)
+    }
+
+    console.log("Producto actualizado", await response.json())
+    location.reload()
 })
 
 function obtenerSesionCarrito() {
@@ -151,3 +165,4 @@ function obtenerSesionCarrito() {
   const token = localStorage.getItem("kitbox_token")
   return { sesionUsuario, token }
 }
+
