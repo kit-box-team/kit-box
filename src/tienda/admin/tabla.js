@@ -41,3 +41,36 @@ export function pintarProductos(productos){
             <tbody>${filas}</tbody>
         </table>
     `;}
+
+export function pintarProducto(producto){
+    const contenedorResultado = document.getElementById("producto-buscado");
+
+    const rutaImagen = producto.imagen.replace(/^src\//, "../../");
+
+    contenedorResultado.innerHTML = `
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Destacado</th>
+                    <th>ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="${rutaImagen}" alt="${producto.nombre}" width="60"></td>
+                    <td>${producto.nombre}</td>
+                    <td>${producto.categoria}</td>
+                    <td>$${producto.precio}</td>
+                    <td>${producto.stock}</td>
+                    <td>${producto.destacado ? "Sí" : "No"}</td>
+                    <td>${producto.id}</td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+}
