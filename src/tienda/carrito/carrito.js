@@ -7,7 +7,7 @@ const botonRechazar = document.getElementById("pedido-rechazado")
 const modalPedido = new bootstrap.Modal(popUp);
 
 
-function obtenerSesion() {
+function obtenerSesionCarrito() {
   const sesionUsuario = JSON.parse(localStorage.getItem("kitbox_sesion"))
   const token = localStorage.getItem("kitbox_token")
   return { sesionUsuario, token }
@@ -27,7 +27,7 @@ botonConfirmar.addEventListener("click", async () => {
     return;
   }
 
-  const { sesionUsuario } = obtenerSesion();
+  const { sesionUsuario } = obtenerSesionCarrito();
   if (!sesionUsuario) {
     alert("Debes iniciar sesión")
     return
@@ -51,7 +51,7 @@ botonRechazar.addEventListener("click", () => {
 
 async function realizarPedido(carrito, idUsuario) {
 
-  const { sesionUsuario, token } = obtenerSesion();
+  const { sesionUsuario, token } = obtenerSesionCarrito();
 
   const pedidoBody = {
     total_pedido: 0,
@@ -154,7 +154,7 @@ async function pintarPedidos(pedidos, token) {
 
 async function cargarPedidos (){
 
-  const { sesionUsuario, token } = obtenerSesion();
+  const { sesionUsuario, token } = obtenerSesionCarrito();
   const pedidosUsuario = await obtenerPedidosUsuario(token, sesionUsuario.id)
   await pintarPedidos(pedidosUsuario, token)
 }

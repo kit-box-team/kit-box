@@ -80,20 +80,19 @@ const kitbox_token = localStorage.getItem("kitbox_token");  // mirar si es neces
         }
 }
 
-
-
-
 export async function eliminarProductoAPI(id, token){
 
     const response = await fetch (`${API_URL_PRODUCTOS}/${id}`, {
         method: "DELETE",
-        headers: {"Authorization": ` Bearer ${token}`}
+        headers: {"Authorization": `Bearer ${token}`}
         });
 
-        if (!response.ok) {
-        throw new Error(`Error HTTP ${respuesta.status}`);
+    if (!response.ok) {
+        let mensaje = `Error HTTP ${response.status}`;
+        try {
+            const datos = await response.json();
+            if (datos.error) mensaje = datos.error;
+        } catch (e) {}
+        throw new Error(mensaje);
     }
 }
-
-
-
