@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
-
+ 
+/* =====================================================================
+   1. VARIABLES
+   ===================================================================== */
 :root {
     /* paleta */
     --paleta-primary: #1E4437;
@@ -8,166 +11,99 @@
     --paleta-botones: #886F56;
     --paleta-fondo: #E7E8E3;
     --paleta-header-footer: #586F57;
-
+ 
     /* fuente */
     --fuente-principal: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-
+ 
     /* medidas */
     --tamaño-titulo-banner: clamp(1.6rem, 4.5vw, 40px);
     --espacio-lateral: 55px;
 }
-
-/* reset de página */
+ 
+ 
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
 *, *::before, *::after {
     box-sizing: border-box;
 }
-
+ 
 img {
     max-width: 100%;
     height: auto;
 }
-
+ 
+/* Estructura: header arriba · menú lateral a la izquierda · contenido */
 body {
     margin: 0;
     font-family: var(--fuente-principal);
     background-color: color-mix(in srgb, var(--paleta-fondo) 30%, transparent);
-}
-
-#contenedor-formulario {
-    background-color: var(--paleta-fondo);
-}
-
-#formulario-producto {
-    padding: 24px;
-}
-
-/* Campos: al hacer clic se marcan en verde salvia */
-#formulario-producto .form-control:not(.is-invalid):focus,
-#formulario-producto .form-select:not(.is-invalid):focus {
-    border-color: var(--paleta-color3);
-    box-shadow: 0 0 0 3px rgba(143, 174, 154, 0.35);
-}
-
-/* Etiquetas un poco más marcadas */
-#formulario-producto .form-label {
-    font-weight: 600;
-    color: var(--paleta-primary);
-}
-
-/* Título del panel */
-.admin-titulo {
-    color: var(--paleta-primary);
-    font-weight: 700;
-}
-
-/* Botón verde y café al pasar el mouse, como en las otras páginas */
-#boton-agregar-producto {
-    background-color: var(--paleta-primary);
-    border: none;
-    font-weight: 600;
-    transition: background-color 0.2s;
-}
-
-#boton-agregar-producto:hover {
-    background-color: var(--paleta-botones);
-}
-
-/* =====================================================================
-   ESTRUCTURA: header arriba · menú lateral a la izquierda · contenido
-   ===================================================================== */
-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);   /* menú cerrado: el contenido usa todo el ancho */
     align-content: start;
     min-height: 100vh;
 }
-
+ 
 /* Menú abierto: aparece la columna de 230px a la izquierda */
 body:has(#abrir-menu:checked) {
     grid-template-columns: 230px minmax(0, 1fr);
 }
-
+ 
+/* header y footer ocupan todo el ancho */
+#header,
+#footer {
+    grid-column: 1 / -1;
+}
+ 
+main.container-fluid {
+    min-width: 0;
+}
+ 
+ 
 /* =====================================================================
-   BOTÓN "☰ MENÚ" (abre y cierra el menú lateral sin JS)
+   3. MENÚ LATERAL DESPLEGABLE
    ===================================================================== */
-/* La casilla no se ve, pero sigue funcionando con el teclado */
+ 
+/* --- Casilla invisible (abre/cierra el menú sin JS) --- */
 .interruptor-menu {
     position: absolute;
     opacity: 0;
     width: 1px;
     height: 1px;
 }
-
-.admin-lateral {
-    display: none !important;     /* cerrado por defecto */
-}
-
-#abrir-menu:checked ~ .admin-lateral {
-    display: flex !important;     /* abierto al marcar la casilla */
-}
-
+ 
+/* --- Botón "☰ MENÚ" --- */
 .boton-menu {
     display: inline-block;
     margin-top: 16px;
     padding: 6px 16px;
     border-radius: 6px;
-    background-color: var(--paleta-primary);   /* verde como los demás botones */
     color: #FFFFFF;
-    font-weight: 600;
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.2s;
 }
-
-.boton-menu:hover {
-    background-color: var(--paleta-botones);   /* café al pasar el mouse */
-}
-
+ 
 /* Borde cuando se llega con el teclado (Tab) */
 #abrir-menu:focus-visible ~ main .boton-menu {
     outline: 3px solid var(--paleta-color3);
     outline-offset: 2px;
 }
-
-/* header y footer ocupan todo el ancho */
-#header,
-#footer {
-    grid-column: 1 / -1;
-}
-
-main.container-fluid {
-    min-width: 0;
-}
-
-/* En tablet y celular el menú (si está abierto) pasa arriba del contenido */
-@media (max-width: 900px) {
-    body,
-    body:has(#abrir-menu:checked) {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-/* =====================================================================
-   MENÚ LATERAL DESPLEGABLE
-   ===================================================================== */
+ 
+/* --- Panel lateral --- */
 .admin-lateral {
-    background-color: #FFFFFF;
-    border-right: 1px solid var(--paleta-fondo);
-    padding: 20px 12px;
-    display: flex;
+    display: none !important;     /* cerrado por defecto */
     flex-direction: column;
     gap: 6px;
+    padding: 20px 12px;
+    background-color: #FFFFFF;
+    border-right: 1px solid var(--paleta-fondo);
 }
-
-@media (max-width: 900px) {
-    .admin-lateral {
-        border-right: none;
-        border-bottom: 1px solid var(--paleta-fondo);
-    }
+ 
+#abrir-menu:checked ~ .admin-lateral {
+    display: flex !important;     /* abierto al marcar la casilla */
 }
-
-/* Título "Administrar": mismo estilo que los títulos del panel
-   (Inter, verde bosque, negrita, sin mayúsculas forzadas) */
+ 
+/* Título "Administrar" */
 .lateral-titulo {
     font-family: var(--fuente-principal);
     font-size: 1.15rem;
@@ -175,7 +111,7 @@ main.container-fluid {
     color: var(--paleta-primary);
     margin: 0 12px 8px;
 }
-
+ 
 /* Cada sección (Productos, Usuarios, Pedidos) */
 .admin-lateral summary {
     list-style: none;                    /* quita el triángulo por defecto */
@@ -188,37 +124,37 @@ main.container-fluid {
     color: var(--paleta-primary);
     cursor: pointer;
 }
-
+ 
 .admin-lateral summary::-webkit-details-marker {
     display: none;
 }
-
+ 
 /* Flechita que gira al abrir */
 .admin-lateral summary::after {
     content: "▸";
     color: var(--paleta-header-footer);
     transition: transform 0.2s;
 }
-
+ 
 .admin-lateral details[open] summary::after {
     transform: rotate(90deg);
 }
-
+ 
 .admin-lateral summary:hover {
     background-color: rgba(143, 174, 154, 0.35);   /* salvia transparente */
 }
-
+ 
 .admin-lateral details[open] summary {
     background-color: rgba(143, 174, 154, 0.25);
 }
-
+ 
 /* Enlaces dentro de cada sección */
 .admin-lateral ul {
     list-style: none;
     margin: 4px 0 6px;
     padding: 0 0 0 12px;
 }
-
+ 
 .admin-lateral li a {
     display: block;
     padding: 7px 12px;
@@ -228,18 +164,44 @@ main.container-fluid {
     font-size: 0.92rem;
     text-decoration: none;
 }
-
+ 
 .admin-lateral li a:hover {
     background-color: rgba(143, 174, 154, 0.35);
 }
-
+ 
 .admin-lateral li a.actual {
     font-weight: 600;                               /* página actual en negrita */
 }
-
+ 
+ 
 /* =====================================================================
-   TARJETA "ACTUALIZAR PRODUCTO" (igual a la de agregar, justo debajo)
+   4. CONTENIDO DEL PANEL
    ===================================================================== */
+ 
+/* --- Título del panel --- */
+.admin-titulo {
+    color: var(--paleta-primary);
+    font-weight: 700;
+}
+ 
+/* --- Buscador por ID encima de la tabla (solo diseño por ahora) --- */
+.buscador-tabla {
+    display: flex;
+    gap: 8px;
+    max-width: 420px;          /* que no se estire a todo lo ancho */
+    margin: 0 0 16px auto;     /* alineada a la derecha, encima de la tabla */
+}
+ 
+/* --- Tarjeta "Agregar producto" --- */
+#contenedor-formulario {
+    background-color: var(--paleta-fondo);
+}
+ 
+#formulario-producto {
+    padding: 24px;
+}
+ 
+/* --- Tarjeta "Actualizar producto" (igual a la de agregar, justo debajo) --- */
 .tarjeta-actualizar {
     background-color: var(--paleta-formulario);
     border-radius: 12px;
@@ -248,61 +210,7 @@ main.container-fluid {
     max-width: 480px;                               /* mismo ancho que "Agregar producto" */
     margin: 24px auto 0;                            /* en celular: debajo de la de agregar */
 }
-
-/* =====================================================================
-   PANTALLA GRANDE: tabla arriba a todo lo ancho y los dos formularios
-   (Agregar y Actualizar) lado a lado debajo
-   ===================================================================== */
-@media (min-width: 992px) {
-    /* la tabla ocupa todo el ancho */
-    main .row > section.col-lg-8 {
-        width: 100%;
-    }
-
-    /* la columna de formularios también ocupa todo el ancho
-       y pone sus dos tarjetas una al lado de la otra */
-    #seccion_formulario_localizacion {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: stretch;   /* las dos tarjetas con el mismo alto */
-        gap: 24px;
-    }
-
-    #seccion_formulario_localizacion #contenedor-formulario,
-    #seccion_formulario_localizacion .tarjeta-actualizar {
-        flex: 1 1 0;
-        max-width: 520px;
-        margin: 0 !important;
-    }
-}
-
-/* =====================================================================
-   PANTALLA MUY GRANDE: tabla grande a la izquierda y, a su derecha,
-   una sola columna con "Agregar" arriba y "Actualizar" debajo
-   ===================================================================== */
-@media (min-width: 1200px) {
-    main .row > section.col-lg-8 {
-        flex: 1 1 0;          /* la tabla toma todo el espacio que sobre */
-        width: auto;
-        min-width: 0;         /* si no cabe, la tabla se desliza dentro de su caja */
-    }
-
-    #seccion_formulario_localizacion {
-        flex: 0 0 360px;      /* una sola columna de formularios */
-        width: 360px;
-        flex-direction: column;   /* "Actualizar" queda debajo de "Agregar" */
-        justify-content: flex-start;
-        align-items: stretch;
-    }
-
-    #seccion_formulario_localizacion #contenedor-formulario,
-    #seccion_formulario_localizacion .tarjeta-actualizar {
-        flex: 0 0 auto;       /* cada tarjeta con su alto natural */
-        max-width: none;
-    }
-}
-
+ 
 .tarjeta-actualizar h2 {
     background-color: var(--paleta-header-footer);
     color: #FFFFFF;
@@ -310,13 +218,80 @@ main.container-fluid {
     padding: 16px;
     font-weight: 600;
 }
-/* Barra de búsqueda por ID */
+ 
+/* Barra de búsqueda por ID dentro de la tarjeta */
 .barra-buscar {
     display: flex;
     gap: 8px;
     padding: 20px 24px 0;
 }
-
+ 
+#formulario-actualizar {
+    padding: 24px;
+}
+ 
+/* --- Campos de los formularios (agregar, actualizar y buscador) --- */
+/* Etiquetas un poco más marcadas */
+#formulario-producto .form-label,
+#formulario-actualizar .form-label {
+    font-weight: 600;
+    color: var(--paleta-primary);
+}
+ 
+/* Al hacer clic se marcan en verde salvia */
+#formulario-producto .form-control:not(.is-invalid):focus,
+#formulario-producto .form-select:not(.is-invalid):focus,
+.buscador-tabla .form-control:focus,
+.tarjeta-actualizar .form-control:focus,
+.tarjeta-actualizar .form-select:focus {
+    border-color: var(--paleta-color3);
+    box-shadow: 0 0 0 3px rgba(143, 174, 154, 0.35);
+}
+ 
+ 
+/* =====================================================================
+   5. BOTONES
+   ===================================================================== */
+ 
+/* Botones verdes que pasan a café con el mouse */
+#boton-agregar-producto,
+.boton-menu,
+.boton-buscar-tabla,
+.boton-guardar {
+    background-color: var(--paleta-primary);
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+ 
+#boton-agregar-producto:hover,
+.boton-menu:hover,
+.boton-buscar-tabla:hover,
+.boton-guardar:hover {
+    background-color: var(--paleta-botones);
+}
+ 
+#boton-agregar-producto {
+    border: none;
+}
+ 
+.boton-buscar-tabla {
+    padding: 6px 18px;
+    border: none;
+    border-radius: 6px;
+    color: #FFFFFF;
+}
+ 
+/* Mismo alto que el de agregar (que es un .btn de Bootstrap) */
+.boton-guardar {
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border: none;
+    border-radius: 6px;
+    color: #FFFFFF;
+}
+ 
+/* Botón "Buscar" de la tarjeta: contorno verde que se rellena al pasar el mouse */
 .boton-buscar {
     padding: 6px 18px;
     border: 1px solid var(--paleta-header-footer);
@@ -326,85 +301,80 @@ main.container-fluid {
     font-weight: 600;
     transition: background-color 0.2s, color 0.2s;
 }
-
+ 
 .boton-buscar:hover {
     background-color: var(--paleta-header-footer);
     color: #FFFFFF;
 }
-
-#formulario-actualizar {
-    padding: 24px;
-}
-
+ 
+ 
 /* =====================================================================
-   BARRA DE BÚSQUEDA POR ID ENCIMA DE LA TABLA (solo diseño por ahora)
+   6. RESPONSIVE (de menor a mayor ancho de pantalla, cada uno solo una vez)
    ===================================================================== */
-.buscador-tabla {
-    display: flex;
-    gap: 8px;
-    max-width: 420px;          /* que no se estire a todo lo ancho */
-    margin: 0 0 16px auto;     /* alineada a la derecha, encima de la tabla */
-}
-
-.buscador-tabla .form-control:focus {
-    border-color: var(--paleta-color3);
-    box-shadow: 0 0 0 3px rgba(143, 174, 154, 0.35);
-}
-
-/* Botón verde y café al pasar el mouse, como los de los formularios */
-.boton-buscar-tabla {
-    padding: 6px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--paleta-primary);
-    color: #FFFFFF;
-    font-weight: 600;
-    transition: background-color 0.2s;
-}
-
-.boton-buscar-tabla:hover {
-    background-color: var(--paleta-botones);
-}
-
-/* En celular la barra ocupa todo el ancho */
+ 
+/* Celular: el buscador ocupa todo el ancho */
 @media (max-width: 576px) {
     .buscador-tabla {
         max-width: none;
     }
 }
-
-#formulario-actualizar .form-label {
-    font-weight: 600;
-    color: var(--paleta-primary);
+ 
+/* Tablet y celular: el menú (si está abierto) pasa arriba del contenido */
+@media (max-width: 900px) {
+    body,
+    body:has(#abrir-menu:checked) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+ 
+    .admin-lateral {
+        border-right: none;
+        border-bottom: 1px solid var(--paleta-fondo);
+    }
 }
-
-.tarjeta-actualizar .form-control:focus,
-.tarjeta-actualizar .form-select:focus {
-    border-color: var(--paleta-color3);
-    box-shadow: 0 0 0 3px rgba(143, 174, 154, 0.35);
+ 
+/* Pantalla grande: tabla arriba a todo lo ancho y los dos formularios
+   (Agregar y Actualizar) lado a lado debajo */
+@media (min-width: 992px) {
+    main .row > section.col-lg-8 {
+        width: 100%;
+    }
+ 
+    #seccion_formulario_localizacion {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;   /* las dos tarjetas con el mismo alto */
+        gap: 24px;
+    }
+ 
+    #seccion_formulario_localizacion #contenedor-formulario,
+    #seccion_formulario_localizacion .tarjeta-actualizar {
+        flex: 1 1 0;
+        max-width: 520px;
+        margin: 0 !important;
+    }
 }
-
-/* Botón verde igual al de agregar (y del mismo alto, que es un .btn de Bootstrap) */
-.boton-guardar {
-    padding: 0.375rem 0.75rem;
-    font-size: 1rem;
-    line-height: 1.5;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--paleta-primary);
-    color: #FFFFFF;
-    font-weight: 600;
-    transition: background-color 0.2s;
+ 
+/* Pantalla muy grande: tabla a la izquierda y, a su derecha, una sola
+   columna con "Agregar" arriba y "Actualizar" debajo */
+@media (min-width: 1200px) {
+    main .row > section.col-lg-8 {
+        flex: 1 1 0;          /* la tabla toma todo el espacio que sobre */
+        width: auto;
+        min-width: 0;         /* si no cabe, la tabla se desliza dentro de su caja */
+    }
+ 
+    #seccion_formulario_localizacion {
+        flex: 0 0 360px;      /* una sola columna de formularios */
+        width: 360px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+ 
+    #seccion_formulario_localizacion #contenedor-formulario,
+    #seccion_formulario_localizacion .tarjeta-actualizar {
+        flex: 0 0 auto;       /* cada tarjeta con su alto natural */
+        max-width: none;
+    }
 }
-
-.boton-guardar:hover {
-    background-color: var(--paleta-botones);
-    background-color: var(--paleta-formulario, #ffffff);
-    padding: clamp(16px, 5vw, 50px);
-    border-radius: 8px;
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-
-
