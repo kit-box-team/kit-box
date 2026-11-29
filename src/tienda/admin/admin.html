@@ -18,7 +18,40 @@
   <!-- HEADER -->
   <div id="header"></div> <!--se carga con js -->
 
+  <!-- MENÚ LATERAL DESPLEGABLE (solo HTML: <details> se abre y cierra sin JS) -->
+  <aside class="admin-lateral">
+    <p class="lateral-titulo">Administrar</p>
+
+    <details open>
+      <summary>Productos</summary>
+      <ul>
+        <li><a href="#lista-productos" class="actual">Lista de productos</a></li>
+        <li><a href="#contenedor-formulario">Agregar producto</a></li>
+        <li><a href="#seccion-actualizar">Actualizar producto</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Usuarios</summary>
+      <ul>
+        <li><a href="#">Lista de usuarios</a></li>
+        <li><a href="#">Buscar por correo</a></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Pedidos</summary>
+      <ul>
+        <li><a href="#">Todos los pedidos</a></li>
+        <li><a href="#">Pendientes</a></li>
+        <li><a href="#">Entregados</a></li>
+      </ul>
+    </details>
+  </aside>
+
   <main class="container-fluid">
+    <h1 class="admin-titulo text-center mt-4 mb-0">Panel de administración</h1>
+
     <div class="row p-2 p-md-4 g-3 g-md-4">
       <!-- Columna izquierda: lista de productos -->
       <section class="col-12 col-lg-8">
@@ -112,6 +145,96 @@
 
             </div>
 
+          </form>
+        </div>
+
+        <!-- Formulario para actualizar un producto, debajo del de agregar (por ahora solo diseño, sin conexión al backend) -->
+        <div id="seccion-actualizar" class="tarjeta-actualizar">
+          <h2 class="h4 text-center">Actualizar producto</h2>
+
+          <!-- Barra para buscar el producto por su ID -->
+          <div class="barra-buscar">
+            <input class="form-control" type="number" id="buscar-id" min="1"
+              placeholder="Escribe el ID del producto (ej: 3)" aria-label="ID del producto">
+            <button type="button" class="boton-buscar" id="boton-buscar">Buscar</button>
+          </div>
+
+          <!-- Mismos campos, mismo orden y mismo espacio que "Agregar producto" -->
+          <form id="formulario-actualizar" novalidate>
+            <div class="row g-3">
+
+              <!-- 1. Nombre -->
+              <div class="col-12">
+                <label for="act-nombre" class="form-label">Nombre</label>
+                <input class="form-control" type="text" id="act-nombre" name="nombre"
+                  placeholder="Ej: Kit Básico para el Hogar">
+                <p id="error-act-nombre" class="text-danger small"></p>
+              </div>
+
+              <!-- 2. Descripción -->
+              <div class="col-12">
+                <label for="act-descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control" id="act-descripcion" name="descripcion" rows="3"
+                  placeholder="¿Qué trae el kit?"></textarea>
+                <p id="error-act-descripcion" class="text-danger small"></p>
+              </div>
+
+              <!-- 3. Precio -->
+              <div class="col-12">
+                <label for="act-precio" class="form-label">Precio</label>
+                <input class="form-control" type="number" id="act-precio" name="precio" min="0" placeholder="Ej: 45000">
+                <p id="error-act-precio" class="text-danger small"></p>
+              </div>
+
+              <!-- 4. Imagen -->
+              <div class="col-12">
+                <label for="act-imagen" class="form-label">Imagen</label>
+                <input class="form-control" type="text" id="act-imagen" name="imagen"
+                  placeholder="ej: src/assets/imagenes/img_json/01_Kit_de_Herramientas/herr_03.jpg">
+                <p id="error-act-imagen" class="text-danger small"></p>
+              </div>
+
+              <!-- 5. Stock -->
+              <div class="col-12">
+                <label for="act-stock" class="form-label">Stock</label>
+                <input class="form-control" type="number" id="act-stock" name="stock" min="0" placeholder="Ej: 10">
+                <p id="error-act-stock" class="text-danger small"></p>
+              </div>
+
+              <!-- 6. Categoría -->
+              <div class="col-12">
+                <label for="act-categoria" class="form-label">Categoría</label>
+                <select class="form-select" id="act-categoria" name="categoria">
+                  <option value="" selected disabled>Selecciona una categoría</option>
+                  <option value="Kit de Herramientas">Kit de Herramientas</option>
+                  <option value="Kit de Arte">Kit de Arte</option>
+                  <option value="Kit de Mascotas">Kit de Mascotas</option>
+                  <option value="Kit de Bienestar">Kit de Bienestar</option>
+                  <option value="Kit de Cocina">Kit de Cocina</option>
+                  <option value="Kit Deportivo">Kit Deportivo</option>
+                  <option value="Kit de Papelería">Kit de Papelería</option>
+                  <option value="Kit de Tecnología">Kit de Tecnología</option>
+                  <option value="Kit de Jardinería">Kit de Jardinería</option>
+                </select>
+                <p id="error-act-categoria" class="text-danger small"></p>
+              </div>
+
+              <!-- 7. Destacado -->
+              <div class="col-12">
+                <label for="act-destacado" class="form-label">Destacado</label>
+                <select class="form-select" id="act-destacado" name="destacado">
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option value="true">Sí</option>
+                  <option value="false">No</option>
+                </select>
+                <p id="error-act-destacado" class="text-danger small"></p>
+              </div>
+
+              <!-- type="button": todavía no envía nada (falta conectar el PUT) -->
+              <div class="d-grid">
+                <button type="button" class="boton-guardar" id="boton-actualizar-producto">Guardar cambios</button>
+              </div>
+            </div>
           </form>
         </div>
       </section>

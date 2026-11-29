@@ -15,7 +15,7 @@ export function pintarProductos(productos){
                 </td>
                 <td>${producto.nombre}</td>
                 <td>${producto.categoria}</td>
-                <td>$${producto.precio}</td>
+                <td>${Number(producto.precio).toLocaleString("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 })}</td>
                 <td>${producto.stock}</td>
                 <td>${producto.destacado ? "Sí" : "No"}</td>
                 <td>${producto.id}</td>
