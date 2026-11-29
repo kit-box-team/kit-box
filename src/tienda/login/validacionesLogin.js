@@ -1,10 +1,13 @@
+
 // ===================================================================================
 // INICIO DE SESIÓN: localStorage de la sesión 
 // ===================================================================================
 
 async function iniciarSesion(correo, contrasena) {
     try {
-        const response = await fetch("http://localhost:8080/auth/login", {
+        const { API_URL } = await import("../../js/config.js");
+
+        const response = await fetch(`${API_URL}/auth/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -21,7 +24,7 @@ async function iniciarSesion(correo, contrasena) {
         localStorage.setItem("kitbox_token", data.token);
 
         const respuestaCliente = await fetch(
-            `http://localhost:8080/api/cliente/correo/${encodeURIComponent(correo.trim())}`,
+            `${API_URL}/api/cliente/correo/${encodeURIComponent(correo.trim())}`,
             { headers: { "Authorization": `Bearer ${data.token}` } }
         );
 

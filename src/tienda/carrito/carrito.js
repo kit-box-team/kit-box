@@ -13,8 +13,11 @@ function obtenerSesionCarrito() {
   return { sesionUsuario, token }
 }
 
-// obtenerSesion();
-//   console.log(sesionUsuario)
+async function obtenerApiUrl() {
+  const { API_URL } = await import("../../js/config.js");
+  return API_URL;
+}
+
 
 botonCrearPedido.addEventListener("click", () => {
   modalPedido.show();
@@ -34,8 +37,8 @@ botonConfirmar.addEventListener("click", async () => {
   }
 
   try {
-    await realizarPedido(carrito, sesionUsuario.clienteId)
     modalPedido.hide();
+    await realizarPedido(carrito, sesionUsuario.clienteId)
   } catch (error) {
     console.error(error)
   }
@@ -46,11 +49,8 @@ botonRechazar.addEventListener("click", () => {
 })
 
 
-// Aquí puedes agregar la lógica para crear el pedido, como enviar los datos al servidor
-// Por ejemplo, podrías hacer una solicitud fetch para enviar el carrito al backend
-
 async function realizarPedido(carrito, idUsuario) {
-
+  const API_URL = await obtenerApiUrl();
   const { sesionUsuario, token } = obtenerSesionCarrito();
 
   const pedidoBody = {
@@ -59,13 +59,9 @@ async function realizarPedido(carrito, idUsuario) {
     clienteId: Number(sesionUsuario.id)
   }
 
-  console.log(token)
-
-  console.log((sesionUsuario.id))
-
   popUp.style.display = "block"
 
-  const response = await fetch("http://localhost:8080/api/pedidos", {
+  const response = await fetch(`${API_URL}/api/pedidos`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
     body: JSON.stringify(pedidoBody)
@@ -81,35 +77,33 @@ async function realizarPedido(carrito, idUsuario) {
 
   /* -------------------------- DETALLE PEDIDO ---------------------------- */
 
-  //const carrito = JSON.parse(localStorage.getItem("kitbox_carrito")) || [];
   for (const item of carrito) {
     const detallePedidoBody = {
       productoId: item.id,
       cantidad: item.cantidad
     }
 
+    const responseDetalle = await fetch(`${API_URL}/api/detalles-pedido/pedido/${idPedido.id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+      body: JSON.stringify(detallePedidoBody)
+    })
 
-  const responseDetalle = await fetch(`http://localhost:8080/api/detalles-pedido/pedido/${idPedido.id}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-    body: JSON.stringify(detallePedidoBody)
-  })
-
-  if (!responseDetalle.ok) {
-    throw new Error("Error al crear el detalle del pedido: " + responseDetalle.status)
+    if (!responseDetalle.ok) {
+      throw new Error("Error al crear el detalle del pedido: " + responseDetalle.status)
+    }
+    console.log("Paso por POST de detalle pedido")
   }
-  console.log("Paso por POST de detalle pedido")
-
-  location.reload()
-
+  localStorage.removeItem("kitbox_carrito");
+  renderizarCarrito();
+  actualizarContadorCarrito();
+  await cargarPedidos()
 }
-}
-// function mostrarAlertaConfirmarPedido(){
-//   popUp.innerHTML = ``
-// }
+
 
 async function obtenerPedidos(token){
-   const response = await fetch ("http://localhost:8080/api/pedidos?size=100", {
+  const API_URL = await obtenerApiUrl();
+   const response = await fetch (`${API_URL}/api/pedidos?size=100`, {
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` }
   }) 
   if (!response.ok) {
@@ -120,49 +114,72 @@ async function obtenerPedidos(token){
 }
 
 async function obtenerPedidosUsuario (token, idUsuario){
+  
   const pedidosUsuario = await obtenerPedidos(token)
   return pedidosUsuario.filter(pedido => pedido.clienteId === idUsuario)
 }
 
-async function pintarPedidos(pedidos, token) {
-  const contenedor = document.getElementById("pedidos-contenedor")
-  contenedor.innerHTML = ""
+async function crearTarjetaPedido(pedido, token) {
+  const detalles = await obtenerDetalles(pedido.id, token)
 
-  for (const pedido of pedidos) {
-    const detalles = await obtenerDetalles(pedido.id, token)
-
-    let productosHTML = ""
-    for (const detalle of detalles) {
+  const lineas = await Promise.all(
+    detalles.map(async (detalle) => {
       const producto = await obtenerProducto(detalle.productoId, token)
-      productosHTML += `<p class="pedido-producto">${producto.nombre} x ${detalle.cantidad}</p>`
-    }
+      return `<p class="pedido-producto">${producto.nombre} x ${detalle.cantidad}</p>`
+    })
+  )
 
-    contenedor.innerHTML += `
-      <div class="pedido-card">
-        <div class="pedido-header">
-          <span class="pedido-numero">Pedido #${pedido.id}</span>
-          <span class="pedido-estado">${pedido.estado}</span>
-        </div>
-        ${productosHTML}
-        <p class="pedido-fecha">${pedido.fecha_pedido}</p>
-        <p class="pedido-direccion">${pedido.direccion_entrega}</p>
-        <p class="pedido-total">Total: $${pedido.total_pedido}</p>
+  return `
+    <div class="pedido-card">
+      <div class="pedido-header">
+        <span class="pedido-numero">Pedido #${pedido.id}</span>
+        <span class="pedido-estado">${pedido.estado}</span>
       </div>
-    `
-  }
+      ${lineas.join("")}
+      <p class="pedido-fecha">${pedido.fecha_pedido}</p>
+      <p class="pedido-direccion">${pedido.direccion_entrega}</p>
+      <p class="pedido-total">Total: $${pedido.total_pedido}</p>
+    </div>
+  `
 }
 
-async function cargarPedidos (){
+async function pintarPedidos(pedidos, token) {
+  const contenedor = document.getElementById("pedidos-contenedor")
 
-  const { sesionUsuario, token } = obtenerSesionCarrito();
-  const pedidosUsuario = await obtenerPedidosUsuario(token, sesionUsuario.id)
-  await pintarPedidos(pedidosUsuario, token)
+  const tarjetas = await Promise.all(
+    pedidos.map(pedido => crearTarjetaPedido(pedido, token))
+  )
+
+  contenedor.innerHTML = tarjetas.join("")
+}
+
+function mostrarMensajePedidos(texto, clase) {
+  const contenedor = document.getElementById("pedidos-contenedor")
+  contenedor.innerHTML = `<p class="${clase}" role="status">${texto}</p>`
+}
+
+async function cargarPedidos() {
+  try {
+    const { sesionUsuario, token } = obtenerSesionCarrito();
+    const pedidosUsuario = await obtenerPedidosUsuario(token, sesionUsuario.id)
+
+    if (pedidosUsuario.length === 0) {
+      mostrarMensajePedidos("Aún no tienes pedidos. ¡Explora el catálogo y arma tu primer kit!", "pedidos-vacio")
+      return
+    }
+
+    await pintarPedidos(pedidosUsuario, token)
+  } catch (error) {
+    console.error(error)
+    mostrarMensajePedidos("No pudimos cargar tus pedidos. Intenta recargar la página.", "pedidos-error")
+  }
 }
 
 cargarPedidos();
 
 async function obtenerDetalles (pedidoId, token){
-  const response = await fetch(`http://localhost:8080/api/detalles-pedido/pedido/${pedidoId}`, {
+  const API_URL = await obtenerApiUrl();
+  const response = await fetch(`${API_URL}/api/detalles-pedido/pedido/${pedidoId}`, {
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` }
   }) 
   if (!response.ok) {
@@ -172,7 +189,8 @@ async function obtenerDetalles (pedidoId, token){
 }
 
 async function obtenerProducto(productoId, token){
-  const response = await fetch(`http://localhost:8080/api/productos/${productoId}`, {
+  const API_URL = await obtenerApiUrl();
+  const response = await fetch(`${API_URL}/api/productos/${productoId}`, {
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` }
   }) 
   if (!response.ok) {

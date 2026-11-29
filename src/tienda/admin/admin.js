@@ -1,6 +1,11 @@
 import { productos, cargarProductosIniciales, eliminarProducto } from "./lista.js"  //se agrega productos
 import { pintarProductos, pintarProducto } from "./tabla.js"
 import { agregarProducto } from "../servicios/productos.js"  //se agrega productos
+import { API_URL } from "../../js/config.js";
+import { obtenerClientes } from "../servicios/clientes.js"
+import { pintarUsuarios } from "./tablaUsuarios.js"
+import { obtenerPedidos } from "../servicios/pedidos.js"
+import { pintarTablaPedidos } from "./tablaPedidos.js"
 // Esperamos a que el HTML esté disponible.
 document.addEventListener("DOMContentLoaded", async () => {
     const formulario = document.getElementById("formulario-producto");
@@ -87,7 +92,7 @@ const idBuscado = document.getElementById("buscar-producto-id")
 botonBuscarProducto.addEventListener("click", async () => {
     const id = idBuscado.value
 
-    const response = await fetch(`http://localhost:8080/api/productos/${id}`)
+    const response = await fetch(`${API_URL}/api/productos/${id}`)
 
     if (!response.ok) {
         throw new Error("Error al buscar el producto: " + response.status)
@@ -107,7 +112,7 @@ let idProductoEditando = null
 botonBuscar.addEventListener("click", async () => {
 
     const id = idActualizar.value
-    const response = await fetch(`http://localhost:8080/api/productos/${id}`)
+    const response = await fetch(`${API_URL}/api/productos/${id}`)
 
     if (!response.ok) {
         throw new Error("Error al buscar el producto: " + response.status)
@@ -146,7 +151,7 @@ formularioActualizar.addEventListener("submit", async (e) => {
         destacado: document.getElementById("act-destacado").value === "true"
     }
 
-    const response = await fetch(`http://localhost:8080/api/productos/${idProductoEditando}`, {
+    const response = await fetch(`${API_URL}/api/productos/${idProductoEditando}`, {
         method: "PUT",
         headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`},
         body: JSON.stringify(productoActualizado)
@@ -166,3 +171,52 @@ function obtenerSesionCarrito() {
   return { sesionUsuario, token }
 }
 
+let usuarios = []
+
+async function cargarUsuariosAdmin() {
+    try {
+        usuarios = await obtenerClientes(token)
+        pintarUsuarios(usuarios)
+    } catch (error) {
+        console.error(error)
+        document.getElementById("lista-usuarios").innerHTML =
+            `<p class="text-danger">No pudimos cargar los usuarios.</p>`
+    }
+}
+
+const campoCorreo = document.getElementById("buscar-usuario-correo")
+const botonBuscarUsuario = document.getElementById("boton-buscar-usuario")
+
+function buscarUsuarios() {
+    const texto = campoCorreo.value.trim().toLowerCase()
+    const resultado = usuarios.filter(usuario =>
+        usuario.correo.toLowerCase().includes(texto)
+    )
+    pintarUsuarios(resultado)
+}
+
+botonBuscarUsuario.addEventListener("click", buscarUsuarios)
+campoCorreo.addEventListener("input", buscarUsuarios)
+
+
+async function cargarPedidos() {
+    try {
+        const pedidos = await obtenerPedidos(token)
+        pintarTablaPedidos(pedidos, usuarios)
+    } catch (error) {
+        console.error(error)
+        document.getElementById("lista-pedidos").innerHTML =
+            `<p class="text-danger">No pudimos cargar los pedidos.</p>`
+    }
+}
+
+async function iniciarPanelUsuariosYPedidos() {
+    await cargarUsuariosAdmin()
+    await cargarPedidos()
+}
+
+
+
+iniciarPanelUsuariosYPedidos()
+
+obtenerPedidos(token).then(console.log)

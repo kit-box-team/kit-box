@@ -64,7 +64,7 @@ function agregarProducto(producto) {
 function actualizarCantidad(id, cantidad) {
     const carrito = obtenerCarrito();
 
-    const producto = carrito.find(item => item.id === id);
+    const producto = carrito.find(item => String(item.id) === String(id));
 
     if (!producto) {
         return;
