@@ -7,7 +7,7 @@
     <title>Registro | kit-box</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../components/header/header.css">
     <link rel="stylesheet" href="../components/footer/footer.css">
@@ -44,8 +44,8 @@
                     <div class="registro-campos">
                         <div class="registro-campo">
                             <label for="registro-nombre">Nombre</label>
-                            <input id="registro-nombre" name="nombre" type="text" autocomplete="given-name"
-                                required maxlength="60" placeholder="Tu nombre">
+                            <input id="registro-nombre" name="nombre" type="text" autocomplete="given-name" required
+                                maxlength="60" placeholder="Tu nombre">
                         </div>
 
                         <div class="registro-campo">
@@ -61,10 +61,16 @@
                         </div>
 
                         <div class="registro-campo registro-campo-completo">
+                            <label for="registro-direccion">Dirección de entrega</label>
+                            <input id="registro-direccion" name="direccion" type="direccion"
+                                autocomplete="address-level1" required placeholder="Ej: Calle 30 # 25 - 14">
+                        </div>
+
+                        <div class="registro-campo registro-campo-completo">
                             <label for="registro-telefono">Teléfono <span>(opcional)</span></label>
-                            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel"
-                                inputmode="tel" pattern="[+]?[0-9 \(\)\-]{7,20}"
-                                title="Ingresa un teléfono válido." placeholder="+57 300 123 4567">
+                            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel"
+                                pattern="[+]?[0-9 \(\)\-]{7,20}" title="Ingresa un teléfono válido."
+                                placeholder="+57 300 123 4567">
                         </div>
 
                         <div class="registro-campo registro-campo-completo">
@@ -77,10 +83,9 @@
 
                         <div class="registro-campo registro-campo-completo">
                             <label for="registro-confirmar-contrasenia">Confirmar contraseña</label>
-                            <input id="registro-confirmar-contrasenia" name="confirmar-contrasenia"
-                                type="password" autocomplete="new-password" required minlength="8"
-                                maxlength="128" aria-describedby="error-contrasenias"
-                                placeholder="Escribe de nuevo tu contraseña">
+                            <input id="registro-confirmar-contrasenia" name="confirmar-contrasenia" type="password"
+                                autocomplete="new-password" required minlength="8" maxlength="128"
+                                aria-describedby="error-contrasenias" placeholder="Escribe de nuevo tu contraseña">
                             <small id="error-contrasenas" class="registro-error" aria-live="polite"></small>
                         </div>
                     </div>
@@ -89,7 +94,8 @@
 
                     <button class="registro-boton" type="submit">Crear cuenta</button>
 
-                    <p class="registro-cuenta">¿Ya tienes cuenta? <a href="../tienda/login/login.html">Inicia sesión</a></p>
+                    <p class="registro-cuenta">¿Ya tienes cuenta? <a href="../tienda/login/login.html">Inicia sesión</a>
+                    </p>
 
                     <p id="mensaje-registro" class="registro-mensaje" role="status" aria-live="polite"></p>
                 </form>
