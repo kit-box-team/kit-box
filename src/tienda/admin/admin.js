@@ -1,5 +1,5 @@
 import { productos, cargarProductosIniciales, eliminarProducto } from "./lista.js"  //se agrega productos
-import { pintarProductos } from "./tabla.js"
+import { pintarProductos, pintarProducto } from "./tabla.js"
 import { agregarProducto } from "../servicios/productos.js"  //se agrega productos
 // Esperamos a que el HTML esté disponible.
 document.addEventListener("DOMContentLoaded", async () => {
@@ -80,5 +80,21 @@ function activarBotonEliminar() {
         })
     })
 }
+
+const botonBuscarProducto = document.getElementById("boton-buscar-tabla")
+const idBuscado = document.getElementById("buscar-producto-id")
+
+botonBuscarProducto.addEventListener("click", async () => {
+    const id = idBuscado.value
+
+    const response = await fetch(`http://localhost:8080/api/productos/${id}`)
+
+    if (!response.ok) {
+        throw new Error("Error al crear el pedido: " + response.status)
+    }
+
+    const producto = await response.json()
+    pintarProducto(producto)
+})
 
 
