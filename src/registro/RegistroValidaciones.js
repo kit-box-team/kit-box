@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
         nombre: document.getElementById("registro-nombre"),
         apellido: document.getElementById("registro-apellido"),
         correo: document.getElementById("registro-correo"),
+        direccion: document.getElementById("registro-direccion"),
         telefono: document.getElementById("registro-telefono"),
         contrasenia: document.getElementById("registro-contrasenia"),
         confirmarContrasenia: document.getElementById("registro-confirmar-contrasenia")
@@ -89,6 +90,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 break;
             }
+
+            case "direccion": 
+                if (!valor) {
+                    return mostrarError(campo, "La dirección es obligatoria.");
+                     }     
+                    if (valor.length < 5) {         
+                        return mostrarError(campo, "Ingresa una dirección más completa.");     
+                    }     
+                    break;
 
             case "telefono":
                 if (valor !== "") {

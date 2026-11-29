@@ -20,6 +20,7 @@ function guardarSesion(usuario) {
         id: usuario.id || null,
         nombreCompleto: usuario.nombreCompleto,
         correo: usuario.correo,
+        direccion: usuario.direccion,
         rol: usuario.rol || "CLIENTE",
         fechaInicio: new Date().toISOString()
     };

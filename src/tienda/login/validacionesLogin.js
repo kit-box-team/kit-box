@@ -36,6 +36,7 @@ async function iniciarSesion(correo, contrasena) {
             id: cliente.id,
             nombreCompleto: `${cliente.nombre} ${cliente.apellido}`.trim(),
             correo: cliente.correo,
+            direccion: cliente.direccion,
             rol: cliente.rol
         });
     } catch (error) {
