@@ -303,29 +303,62 @@ body {
     padding: 0.9rem 1rem 1rem;
 }
 
+/* Nombre: siempre ocupa 2 líneas (si es más largo se corta con "...")
+   para que todas las tarjetas tengan el precio a la misma altura */
 .tarjeta-nombre {
     margin: 0;
     color: var(--paleta-primary);
     font-size: 1.05rem;
     font-weight: 600;
+    line-height: 1.3;
+    min-height: calc(1.05rem * 1.3 * 2);   /* alto fijo de 2 líneas */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
+/* Descripción: también siempre 2 líneas */
 .tarjeta-descripcion {
     margin: 0;
     color: var(--paleta-header-footer);
     font-size: 0.9rem;
     line-height: 1.45;
+    min-height: calc(0.9rem * 1.45 * 2);   /* alto fijo de 2 líneas */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
+/* Precio a la izquierda y "disponibles" a la derecha, siempre en la misma línea */
 .tarjeta-info {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;               /* antes "wrap": por eso a veces se bajaba */
     align-items: center;
     justify-content: space-between;
-    gap: 0.3rem;
-    margin-top:auto;
+    gap: 0.5rem;
+    margin-top: auto;
     padding-top: 0.6rem;
     border-top: 1px solid var(--paleta-fondo);
+}
+
+/* La tarjeta mide su propio ancho para decidir cómo acomodar el precio */
+.tarjeta {
+    container-type: inline-size;
+}
+
+/* Tarjeta angosta: precio arriba y "disponibles" abajo.
+   Como todas las tarjetas de la fila tienen el mismo ancho,
+   todas cambian juntas y siempre se ven iguales */
+@container (max-width: 260px) {
+    .tarjeta-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+    }
 }
 
 .tarjeta-precio {
@@ -333,6 +366,7 @@ body {
     color: var(--paleta-primary);
     font-size: 1.1rem;
     font-weight: 600;
+    white-space: nowrap;             /* el precio no se parte en dos líneas */
 }
 
 .tarjeta-stock {
@@ -345,6 +379,8 @@ body {
     color: var(--paleta-primary);
     font-size: 0.78rem;
     border-radius: 999px;
+    white-space: nowrap;             /* "10 disponibles" en una sola línea */
+    flex-shrink: 0;
 }
 
 .tarjeta-stock::before {
