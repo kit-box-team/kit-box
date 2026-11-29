@@ -16,7 +16,6 @@ const campos = {
 };
 
 let clienteActual = null;
-let listaClientes = [];
 
 // =========================================================================
 // 1. UTILIDADES DE VALIDACIÓN (mismas reglas y clases CSS de registro)
@@ -60,15 +59,6 @@ function validarCorreo() {
   }
   if (!regexCorreo.test(valor)) {
     mostrarError(campos.correo, "Ingresa un correo electrónico válido.");
-    return false;
-  }
-
-  // Verifica que otro cliente distinto no tenga ese mismo correo
-  const correoOcupado = listaClientes.some(
-    (c) => c.correo?.toLowerCase() === valor && c.id !== clienteActual?.id
-  );
-  if (correoOcupado) {
-    mostrarError(campos.correo, "Este correo ya está registrado por otra cuenta.");
     return false;
   }
 
@@ -166,33 +156,20 @@ async function cargarDatosPerfil() {
     window.location.href = "../login/login.html";
     return;
   }
-
-  try {
-    const response = await fetch(API_URL_CLIENTE, {
-      headers: obtenerHeadersAuth(),
-    });
+ try {
+    const response = await fetch(
+      `${API_URL_CLIENTE}/correo/${encodeURIComponent(sesion.correo)}`,
+      { headers: obtenerHeadersAuth() }
+    );
     if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
 
-    listaClientes = await response.json();
+    clienteActual = await response.json();
 
-    // Busca el cliente logueado por correo
-    clienteActual = listaClientes.find(
-      (c) => c.correo?.toLowerCase() === sesion.correo?.toLowerCase()
-    );
-
-    if (clienteActual) {
-      campos.nombre.value = clienteActual.nombre || "";
-      campos.apellido.value = clienteActual.apellido || "";
-      campos.correo.value = clienteActual.correo || "";
-      campos.telefono.value = clienteActual.telefono || "";
-      campos.direccion.value = clienteActual.direccion || "";
-    } else {
-      // Respaldo con los datos que tenga sesion.js
-      const partes = (sesion.nombreCompleto || "").trim().split(/\s+/);
-      campos.nombre.value = partes[0] || "";
-      campos.apellido.value = partes.slice(1).join(" ") || "";
-      campos.correo.value = sesion.correo || "";
-    }
+    campos.nombre.value = clienteActual.nombre || "";
+    campos.apellido.value = clienteActual.apellido || "";
+    campos.correo.value = clienteActual.correo || "";
+    campos.telefono.value = clienteActual.telefono || "";
+    campos.direccion.value = clienteActual.direccion || "";
   } catch (error) {
     console.error("Error al cargar datos del cliente:", error);
     mensajeGeneral.textContent = "No se pudieron cargar tus datos desde el servidor.";
