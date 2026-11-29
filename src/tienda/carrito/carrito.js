@@ -100,7 +100,7 @@ async function realizarPedido(carrito, idUsuario) {
   }
   console.log("Paso por POST de detalle pedido")
 
-
+  location.reload()
 
 }
 }
