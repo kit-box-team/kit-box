@@ -259,6 +259,11 @@ main {
     z-index: 1080;
 }
 
+#carrito-pedido {
+    display:none;
+
+}
+
 @media (max-width: 575px) {
     .item-carrito .row {
         display: grid;
