@@ -18,6 +18,10 @@
   <!-- HEADER -->
   <div id="header"></div> <!--se carga con js -->
 
+  <!-- Interruptor del menú lateral (sin JS): el botón "☰ Menú" marca/desmarca esta casilla
+       y el CSS muestra u oculta el menú. Empieza cerrado para dejar más espacio -->
+  <input type="checkbox" id="abrir-menu" class="interruptor-menu" aria-label="Mostrar menú de administración">
+
   <!-- MENÚ LATERAL DESPLEGABLE (solo HTML: <details> se abre y cierra sin JS) -->
   <aside class="admin-lateral">
     <p class="lateral-titulo">Administrar</p>
@@ -50,12 +54,23 @@
   </aside>
 
   <main class="container-fluid">
+    <!-- Botón para abrir o cerrar el menú lateral -->
+    <label for="abrir-menu" class="boton-menu">☰ Menú</label>
+
     <h1 class="admin-titulo text-center mt-4 mb-0">Panel de administración</h1>
 
     <div class="row p-2 p-md-4 g-3 g-md-4">
       <!-- Columna izquierda: lista de productos -->
       <section class="col-12 col-lg-8">
         <div class="p-2 p-md-4 rounded shadow-sm"> <!-- antes p-4, ahora chico en celular y normal desde md -->
+          <!-- Barra para buscar un producto de la tabla por su ID (por ahora solo diseño, sin JS).
+               Va fuera de #lista-productos porque el JS reemplaza todo lo que hay dentro -->
+          <div class="buscador-tabla" role="search">
+            <label for="buscar-producto-id" class="visually-hidden">Buscar producto por ID</label>
+            <input class="form-control" type="number" id="buscar-producto-id" min="1"
+              placeholder="Buscar producto por ID">
+            <button type="button" class="boton-buscar-tabla" id="boton-buscar-tabla">Buscar</button>
+          </div>
           <div id="lista-productos"></div> <!-- se carga con js -->
         </div>
       </section>
