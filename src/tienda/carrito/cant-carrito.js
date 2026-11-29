@@ -44,7 +44,7 @@ function manejarClickCantidad(evento) {
     const accion = boton.dataset.accion;
 
     // 3. Buscar el producto en el carrito guardado
-    const producto = obtenerCarrito().find(item => item.id === id);
+    const producto = obtenerCarrito().find(item => String(item.id) === String(id));
     if (!producto) {
         return;
     }
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const id = botonCantidad.dataset.id;
             const accion = botonCantidad.dataset.accion;
             
-            const producto = obtenerCarrito().find(item => item.id === id);
+            const producto = obtenerCarrito().find(item => String(item.id) === String(id));
             if (!producto) return;
 
             const nuevaCantidad = calcularNuevaCantidad(producto, accion);
@@ -111,12 +111,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // 2. ¿Se tocó el botón de Eliminar?
+        // 2. ¿Se tocó el botón de Eliminar?
         const botonEliminar = e.target.closest('[data-accion="eliminar"]');
         if (botonEliminar) {
-            
+
             const idProducto = botonEliminar.dataset.id;
-            console.log("Se tocó el botón de eliminar",idProducto);
-            // Verificamos si el ID existe en el botón
             if (!idProducto) {
                 console.error("El ID del producto es nulo. Revisa el atributo data-id en tu HTML.");
                 return;
@@ -129,10 +128,11 @@ document.addEventListener("DOMContentLoaded", () => {
             guardarCarrito(carritoActualizado);
             renderizarCarrito();
             actualizarContadorCarrito();
+
+            if (producto) {
+                mostrarMensajeEliminado(producto.nombre);
+            }
             return;
-        }
-        if(producto) {
-            mostrarMensajeEliminado(producto.nombre);
         }
     });
 });

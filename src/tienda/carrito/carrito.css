@@ -269,6 +269,11 @@ main {
   margin: 2rem auto;
 }
 
+.pedidos-vacio,
+.pedidos-error {
+    color: #8b6f55;
+}
+
 .pedido-card {
   background: #f1ede3;
   border: 1px solid #b9b3a3;

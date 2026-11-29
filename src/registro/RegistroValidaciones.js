@@ -184,37 +184,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             event.preventDefault();
 
-            // const usuario = crearUsuario(
-            //     `${campos.nombre.value} ${campos.apellido.value}`,
-            //     campos.telefono.value,
-            //     campos.correo.value,
-            //     campos.contrasena.value
-            // );
-
-            // if (!registrarUsuario(usuario)) {
-            //     mostrarError(campos.correo, "Este correo ya está registrado.");
-            //     return;
-            // }
-
             try {
                 await enviarUsuario();
+
+                //Mostrar la ventana emergente de alerta
+                mostrarAlertaBonita("¡Cuenta creada exitosamente!");
+
+                //limpiar todos los campos del formulario
+                formulario.reset();
+
+                Object.values(campos).forEach(campo => {
+                    if (campo) {
+                        campo.classList.remove("is-valid", "is-invalid");
+                    }
+                });
             } catch (error) {
-                console.error("Error al enviar usuario ", error)
+                console.error("Error al enviar usuario ", error);
+                mostrarAlertaBonita(error.message);
             }
-
-
-            //Mostrar la ventana emergente de alerta
-            mostrarAlertaBonita("¡Cuenta creada exitosamente!");
-
-            //limpiar todos los campos del formulario
-            formulario.reset();
-
-
-            Object.values(campos).forEach(campo => {
-                if (campo) {
-                    campo.classList.remove("is-valid", "is-invalid");
-                }
-            });
 
 
         }

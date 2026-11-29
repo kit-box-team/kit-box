@@ -38,17 +38,15 @@
     <details>
       <summary>Usuarios</summary>
       <ul>
-        <li><a href="#">Lista de usuarios</a></li>
-        <li><a href="#">Buscar por correo</a></li>
+  <li><a href="#seccion-usuarios">Lista de usuarios</a></li>
+  <li><a href="#seccion-usuarios">Buscar por correo</a></li>
       </ul>
     </details>
 
     <details>
       <summary>Pedidos</summary>
       <ul>
-        <li><a href="#">Todos los pedidos</a></li>
-        <li><a href="#">Pendientes</a></li>
-        <li><a href="#">Entregados</a></li>
+        <li><a href="#seccion-pedidos">Lista de pedidos</a></li>
       </ul>
     </details>
   </aside>
@@ -267,6 +265,27 @@
       </div>
 
 
+      <section id="seccion-usuarios" class="p-2 p-md-4">
+        <div class="p-2 p-md-4 rounded shadow-sm">
+      
+          <div class="buscador-tabla" role="search">
+            <label for="buscar-usuario-correo" class="visually-hidden">Buscar usuario por correo</label>
+            <input class="form-control" type="search" id="buscar-usuario-correo" placeholder="Buscar usuario por correo">
+            <button type="button" class="boton-buscar-tabla" id="boton-buscar-usuario">Buscar</button>
+          </div>
+      
+          <div id="usuario-buscado"></div>
+          <div id="lista-usuarios"></div> <!-- se carga con js -->
+        </div>
+      </section>
+
+
+
+      <section id="seccion-pedidos" class="p-2 p-md-4">
+        <div class="p-2 p-md-4 rounded shadow-sm">
+          <div id="lista-pedidos"></div> <!-- se carga con js -->
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER -->

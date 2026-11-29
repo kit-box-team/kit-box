@@ -1,4 +1,5 @@
-const API_URL_CLIENTE = "http://localhost:8080/api/cliente";
+import { API_URL } from "../../js/config.js";
+const API_URL_CLIENTE = `${API_URL}/api/cliente`;
 
 const formulario = document.getElementById("formulario-perfil");
 const mensajeGeneral = document.getElementById("mensaje-perfil");

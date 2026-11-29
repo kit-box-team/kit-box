@@ -9,7 +9,7 @@
 
 // Clave donde se guarda quién tiene la sesión abierta
 const CLAVE_SESION = "kitbox_sesion";
-
+const RUTA_INICIO = new URL("../index.html", document.currentScript.src).href;
 // Clave de la "notita" para saludar una sola vez después de iniciar sesión.
 // Va en sessionStorage: se borra sola cuando se cierra el navegador.
 const CLAVE_SALUDO_PENDIENTE = "kitbox_saludo_pendiente";
@@ -54,6 +54,7 @@ function haySesionActiva() {
 function cerrarSesion() {
     localStorage.removeItem(CLAVE_SESION);
     localStorage.removeItem("kitbox_token");
+    window.location.href = RUTA_INICIO;
 }
 
 // 5. Sacar el primer nombre de la persona: "Dayana Marcela Vallejo" -> "Dayana" ("" si no hay nombre)
